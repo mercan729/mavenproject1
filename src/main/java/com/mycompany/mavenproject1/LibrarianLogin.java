@@ -23,6 +23,7 @@ public class LibrarianLogin extends javax.swing.JFrame {
         setSize(385, 600);
         setTitle("Librarian Portal");
         setLocationRelativeTo(null);
+
         URL iconURL = getClass().getResource("/imgsAndIcons/bg2.jpg");
 
     if (iconURL != null) {

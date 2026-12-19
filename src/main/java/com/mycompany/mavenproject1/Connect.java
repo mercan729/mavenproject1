@@ -16,6 +16,7 @@ public class Connect implements AutoCloseable {
     public Connection getConnection() throws SQLException {
         if (conn == null || conn.isClosed()) {
             conn = DriverManager.getConnection(DEFAULT_URL);
+            // SQLite does not enforce foreign keys unless enabled per connection.
             try (java.sql.Statement statement = conn.createStatement()) {
                 statement.execute("PRAGMA foreign_keys = ON");
             }

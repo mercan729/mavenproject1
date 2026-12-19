@@ -33,8 +33,10 @@ public class LoginForm extends javax.swing.JFrame {
                     getWidth(), getHeight(), this);
             }
         };
+        
         background.setLayout(new BorderLayout()); jPanel1.setOpaque(false);
         background.add(jPanel1, BorderLayout.CENTER);
+
         setContentPane(background);
     }      
     }

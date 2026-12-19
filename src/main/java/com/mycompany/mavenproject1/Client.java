@@ -1,6 +1,7 @@
 package com.mycompany.mavenproject1;
 
 public class Client {
+
     private int clientId;
     private String username;
     private String password;

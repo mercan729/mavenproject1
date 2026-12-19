@@ -348,26 +348,32 @@ public class ClientProfile extends javax.swing.JFrame {
     RequestForm request = new RequestForm(client);
     request.setLocationRelativeTo(this);
     request.setVisible(true);
+
     this.dispose();
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnDelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDelActionPerformed
         int selectedRow = jTable1.getSelectedRow();
+
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this,
                     "Please select a book from the table first.",
                     "No book selected", JOptionPane.WARNING_MESSAGE);
             return;
         }
+
         int modelRow = jTable1.convertRowIndexToModel(selectedRow);
         int recordId = Integer.parseInt(
                 jTable1.getModel().getValueAt(modelRow, 0).toString());
+
         int choice = JOptionPane.showConfirmDialog(this,
                 "Are you sure you want to delete the selected book?",
                 "Confirm deletion", JOptionPane.YES_NO_OPTION);
+
         if (choice != JOptionPane.YES_OPTION) {
             return;
         }
+
         try (Connect db = new Connect()) {
             BorrowRecordRepository repository = new BorrowRecordRepository(db);
             if (repository.deleteByClient(recordId, client.getClientId())) {
@@ -375,30 +381,40 @@ public class ClientProfile extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Book record deleted successfully.");
             } else {
                 JOptionPane.showMessageDialog(this,
-                        "The selected record could not be deleted.", "Delete failed", JOptionPane.ERROR_MESSAGE);
+                        "The selected record could not be deleted.",
+                        "Delete failed", JOptionPane.ERROR_MESSAGE);
             }
         } catch (java.sql.SQLException ex) {
             JOptionPane.showMessageDialog(this,
-                    "Could not delete the record: " + ex.getMessage(), "Database error", JOptionPane.ERROR_MESSAGE);
+                    "Could not delete the record: " + ex.getMessage(),
+                    "Database error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnDelActionPerformed
 
     private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {
         int selectedRow = jTable1.getSelectedRow();
+
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this,
-                    "Please select a book from the table first.", "No book selected", JOptionPane.WARNING_MESSAGE);
+                    "Please select a book from the table first.",
+                    "No book selected", JOptionPane.WARNING_MESSAGE);
             return;
         }
+
         int modelRow = jTable1.convertRowIndexToModel(selectedRow);
         String status = jTable1.getModel().getValueAt(modelRow, 5).toString();
+
         if (!"Requested".equalsIgnoreCase(status)) {
             JOptionPane.showMessageDialog(this,
-                    "Only books with status Requested can be edited.", "Editing not allowed", JOptionPane.WARNING_MESSAGE);
+                    "Only books with status Requested can be edited.",
+                    "Editing not allowed", JOptionPane.WARNING_MESSAGE);
             return;
         }
+
         int recordId = Integer.parseInt(
                 jTable1.getModel().getValueAt(modelRow, 0).toString());
+
+        // Open the existing RequestForm, already filled with the selected request.
         RequestForm requestForm = new RequestForm(client, recordId);
         requestForm.setLocationRelativeTo(this);
         requestForm.setVisible(true);
@@ -479,4 +495,5 @@ private class loadBorrowingHistoryAlt extends SwingWorker<Void, String> {
         }
     }
 }
+    
 }

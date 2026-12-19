@@ -28,9 +28,11 @@ public class BorrowRecordRepository {
             return ps.executeUpdate() == 1;
         }
     }
+
     public void addSampleRecordsIfNeeded(int clientId) throws SQLException {
         String checkSql = """
-            select count(*) from BorrowRecords where clientId = ? and notes = 'PROFILE_SAMPLE'
+            select count(*) from BorrowRecords
+            where clientId = ? and notes = 'PROFILE_SAMPLE'
             """;
         try (Connection connection = db.getConnection();
              PreparedStatement check = connection.prepareStatement(checkSql)) {
@@ -41,9 +43,13 @@ public class BorrowRecordRepository {
                 }
             }
         }
+
         String insertSql = """
-            insert into BorrowRecords (clientId, requestedTitle, requestedAuthor, requestedIsbn,pickupDate, borrowDate, returnDate, notes, status)
-            values (?, ?, ?, ?, ?, ?, ?, 'PROFILE_SAMPLE', ?) """;
+            insert into BorrowRecords
+            (clientId, requestedTitle, requestedAuthor, requestedIsbn,
+             pickupDate, borrowDate, returnDate, notes, status)
+            values (?, ?, ?, ?, ?, ?, ?, 'PROFILE_SAMPLE', ?)
+            """;
 
         Object[][] samples = {
             {"The Great Gatsby", "F. Scott Fitzgerald", "9780743273565",
@@ -57,6 +63,7 @@ public class BorrowRecordRepository {
             {"The Little Prince", "Antoine de Saint-Exupery", "9780156012195",
                 "2027-01-10", null, null, "Requested"}
         };
+
         String insert = insertSql;
         try (Connection connection = db.getConnection();
              PreparedStatement ps = connection.prepareStatement(insert)) {
@@ -74,6 +81,7 @@ public class BorrowRecordRepository {
             ps.executeBatch();
         }
     }
+
     public boolean deleteByClient(int recordId, int clientId) throws SQLException {
         String sql = "delete from BorrowRecords where recordId = ? and clientId = ?";
         try (Connection connection = db.getConnection();
@@ -83,13 +91,14 @@ public class BorrowRecordRepository {
             return ps.executeUpdate() == 1;
         }
     }
+
     public boolean updateRequestedByClient(int recordId, int clientId,
             String title, String author, String isbn, String pickupDate, String notes)
             throws SQLException {
         String sql = """
             update BorrowRecords
             set requestedTitle = ?, requestedAuthor = ?, requestedIsbn = ?,
-            pickupDate = ?, notes = ?
+                pickupDate = ?, notes = ?
             where recordId = ? and clientId = ? and status = 'Requested'
             """;
         try (Connection connection = db.getConnection();
@@ -105,10 +114,11 @@ public class BorrowRecordRepository {
         }
     }
 
+
     public Object[] findRequestedById(int recordId, int clientId) throws SQLException {
         String sql = """
             select recordId, requestedTitle, requestedAuthor, requestedIsbn,
-            pickupDate, notes
+                   pickupDate, notes
             from BorrowRecords
             where recordId = ? and clientId = ? and status = 'Requested'
             """;
@@ -131,6 +141,7 @@ public class BorrowRecordRepository {
             }
         }
     }
+
     public List<Object[]> findByClient(int clientId) throws SQLException {
         String sql = """
             select recordId, requestedTitle, requestedAuthor, requestedIsbn, pickupDate, status from BorrowRecords

@@ -21,6 +21,7 @@ public class ClientRepository {
             insert into Clients
             (client_username, password, name, phone, email, address) values (?, ?, ?, ?, ?, ?)
             """;
+
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, client.getUsername());
@@ -29,6 +30,7 @@ public class ClientRepository {
             ps.setString(4, client.getPhone());
             ps.setString(5, client.getEmail());
             ps.setString(6, client.getAddress());
+
             return ps.executeUpdate() == 1;
         }
     }

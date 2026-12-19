@@ -14,15 +14,18 @@ public class LibrarianRepository {
         this.db = db;
     }
     public boolean register(Librarian librarian) throws SQLException {
+
         String sql = """
             insert into Librarians (librarian_username, password, name, phone) values (?, ?, ?, ?)
             """;
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setString(1, librarian.getLibrarian_username());
             ps.setString(2, librarian.getPassword());
             ps.setString(3, librarian.getName());
             ps.setString(4, librarian.getPhone());
+
             return ps.executeUpdate() == 1;
         }
     }
@@ -32,17 +35,21 @@ public class LibrarianRepository {
             select 1 from Librarians where librarian_username = ? """;
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setString(1, username);
+
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
             }
         }
     }
+
     public Librarian Llogin(String username, String password)
             throws SQLException {
 
         String sql = """
-            select librarianId, librarian_username, password, name, phone from Librarians where librarian_username = ? and password = ?
+            select librarianId, librarian_username, password, name, phone from Librarians
+            where librarian_username = ? and password = ?
             """;
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {

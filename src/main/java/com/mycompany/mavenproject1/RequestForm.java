@@ -24,11 +24,13 @@ import java.time.format.ResolverStyle;
  * @author User
  */
 public class RequestForm extends javax.swing.JFrame {
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RequestForm.class.getName());
     private final Client client;
     private final Integer editRecordId;
     private boolean editMode = false;
 
+    /** Opens the request form for the currently logged-in client. */
     public RequestForm(Client client) {
         if (client == null) {
             throw new IllegalArgumentException("A logged-in client is required.");
@@ -38,6 +40,7 @@ public class RequestForm extends javax.swing.JFrame {
         initForm();
     }
 
+    /** Opens the same request form in edit mode for an existing Requested book. */
     public RequestForm(Client client, int recordId) {
         if (client == null) {
             throw new IllegalArgumentException("A logged-in client is required.");
@@ -49,6 +52,7 @@ public class RequestForm extends javax.swing.JFrame {
         loadRequestForEditing();
     }
 
+    /** Kept only for GUI-builder compatibility; not for normal application use. */
     public RequestForm() {
         this.client = null;
         this.editRecordId = null;
@@ -292,6 +296,7 @@ public class RequestForm extends javax.swing.JFrame {
                 returnToProfile();
                 return;
             }
+
             txtUsername.setText(record[1] == null ? "" : record[1].toString());
             txtAuthor.setText(record[2] == null ? "" : record[2].toString());
             txtIsbn.setText(record[3] == null ? "" : record[3].toString());
@@ -305,6 +310,7 @@ public class RequestForm extends javax.swing.JFrame {
                     txtPickup.setText(storedDate);
                 }
             }
+
             String notes = record[5] == null ? "" : record[5].toString();
             if ("PROFILE_SAMPLE".equals(notes)) {
                 notes = "";
@@ -335,6 +341,7 @@ public class RequestForm extends javax.swing.JFrame {
                     "Login required", JOptionPane.WARNING_MESSAGE);
             return;
         }
+
         String book = txtUsername.getText().trim();
         String author = txtAuthor.getText().trim();
         String isbn = txtIsbn.getText().trim();
@@ -343,7 +350,8 @@ public class RequestForm extends javax.swing.JFrame {
 
         if (book.isEmpty() || author.isEmpty() || pickupText.isEmpty()) {
             JOptionPane.showMessageDialog(this,
-                    "Please enter the book title, author and pickup date.", "Missing information", JOptionPane.WARNING_MESSAGE);
+                    "Please enter the book title, author and pickup date.",
+                    "Missing information", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -355,13 +363,15 @@ public class RequestForm extends javax.swing.JFrame {
             pickupDate = LocalDate.parse(pickupText, inputFormat);
         } catch (DateTimeParseException ex) {
             JOptionPane.showMessageDialog(this,
-                    "Invalid pickup date. Please use dd/MM/yyyy (for example 16/12/2026).", "Invalid date", JOptionPane.WARNING_MESSAGE);
+                    "Invalid pickup date. Please use dd/MM/yyyy (for example 16/12/2026).",
+                    "Invalid date", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         if (pickupDate.isBefore(LocalDate.now())) {
             JOptionPane.showMessageDialog(this,
-                    "Pickup date cannot be in the past.", "Invalid date", JOptionPane.WARNING_MESSAGE);
+                    "Pickup date cannot be in the past.",
+                    "Invalid date", JOptionPane.WARNING_MESSAGE);
             return;
         }
         try (Connect db = new Connect()) {

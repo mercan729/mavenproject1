@@ -262,6 +262,7 @@ public class Register extends javax.swing.JFrame {
         String address = txtAddress.getText().trim();
         if (username.isEmpty() || password.isEmpty() || fullName.isEmpty()
                 || email.isEmpty() || phone.isEmpty() || address.isEmpty()) {
+
             JOptionPane.showMessageDialog(this, "Please complete all fields.", "Error", JOptionPane.WARNING_MESSAGE);
             return;
         }
@@ -287,6 +288,7 @@ public class Register extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Address must contain at least one number.", "Invalid Address", JOptionPane.WARNING_MESSAGE);
             return;
         }
+
         Client client = new Client(username, password, fullName, phone, email, address);
         try (Connect db = new Connect()) {
             ClientRepository repository = new ClientRepository(db);
